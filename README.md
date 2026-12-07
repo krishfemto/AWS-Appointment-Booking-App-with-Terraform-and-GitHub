@@ -56,6 +56,17 @@ If the selected time was just booked by another request, the API returns `409 Co
 - IAM permissions limited to the app's needs
 - GitHub Actions and GitHub OIDC for the optional AWS deployment
 
+## CI/CD Workflow with GitHub Actions
+
+The workflow has two parts: **CI checks the Terraform code**, and **CD deploys the app to AWS** after AWS access is configured.
+
+1. A pull request or code push to `main` starts GitHub Actions.
+2. **CI** checks Terraform formatting and validates the `infra` and `bootstrap` configurations. These checks have passed in this repository.
+3. **CD** runs only on a push to `main` when the repository variable `DEPLOY_TO_AWS` is set to `true`.
+4. Once AWS is configured, GitHub Actions uses OIDC to get temporary AWS access, runs Terraform plan and apply, uploads the website to S3, and refreshes CloudFront.
+
+**Current status:** CI checks passed. The AWS deployment has not run yet; it is waiting for AWS account and repository setup.
+
 ## Screenshots
 
 Screenshots of the actual app will be added after the booking flow is captured. The live AWS screenshots will be taken after AWS deployment. No mockup is presented as a real app screenshot.
@@ -85,8 +96,6 @@ python -m http.server 8080 --directory web
 Then open `http://localhost:8080`, select a date and time, and confirm a sample booking. Refresh the page to see that the local demo booking remains in that browser.
 
 ## Notes
-
-The GitHub Actions workflow currently checks Terraform formatting and validates both Terraform configurations. Those checks have passed. The AWS deployment step is set to run only after the repository is configured for AWS; it has not been demonstrated yet.
 
 The AWS version creates cloud resources that may incur charges. Deploy it only in a development account, check AWS billing, and remove the app's resources when finished.
 
