@@ -1,0 +1,118 @@
+name: Terraform checks and AWS deployment
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "bootstrap/**"
+      - "infra/**"
+      - "lambda/**"
+      - "web/**"
+      - ".github/workflows/deploy.yml"
+  push:
+    branches: [main]
+    paths:
+      - "bootstrap/**"
+      - "infra/**"
+      - "lambda/**"
+      - "web/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: slotly-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  terraform-checks:
+    name: Terraform format and validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+
+      - name: Check formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize providers without a backend
+        run: terraform -chdir=infra init -backend=false -input=false
+
+      - name: Validate Terraform configuration
+        run: terraform -chdir=infra validate -no-color
+
+      - name: Initialize state-bucket Terraform without a backend
+        run: terraform -chdir=bootstrap init -backend=false -input=false
+
+      - name: Validate state-bucket Terraform
+        run: terraform -chdir=bootstrap validate -no-color
+
+  deploy:
+    name: Apply infrastructure and publish app
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_TO_AWS == 'true'
+    needs: terraform-checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      AWS_REGION: ${{ vars.AWS_REGION || 'ap-northeast-1' }}
+      ENVIRONMENT: ${{ vars.ENVIRONMENT || 'dev' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.10.5
+
+      - name: Configure AWS credentials through GitHub OIDC
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Initialize remote Terraform state
+        working-directory: infra
+        run: >-
+          terraform init -input=false
+          -backend-config="bucket=${{ secrets.TF_STATE_BUCKET }}"
+          -backend-config="key=slotly/${{ env.ENVIRONMENT }}/terraform.tfstate"
+          -backend-config="region=${{ env.AWS_REGION }}"
+          -backend-config="encrypt=true"
+          -backend-config="use_lockfile=true"
+
+      - name: Create Terraform plan
+        working-directory: infra
+        run: terraform plan -input=false -var="aws_region=${{ env.AWS_REGION }}" -var="environment=${{ env.ENVIRONMENT }}" -out=tfplan
+
+      - name: Show Terraform plan in Actions log
+        working-directory: infra
+        run: terraform show -no-color tfplan
+
+      - name: Apply reviewed Terraform plan
+        working-directory: infra
+        run: terraform apply -input=false -auto-approve tfplan
+
+      - name: Publish website files
+        working-directory: infra
+        run: |
+          API_URL="$(terraform output -raw api_url)"
+          SITE_BUCKET="$(terraform output -raw website_bucket)"
+          DISTRIBUTION_ID="$(terraform output -raw cloudfront_distribution_id)"
+          printf 'window.APP_CONFIG = { apiBaseUrl: "%s" };\n' "$API_URL" > ../web/config.js
+          aws s3 sync ../web/ "s3://${SITE_BUCKET}" --delete
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*"
+          WEBSITE_URL="$(terraform output -raw website_url)"
+          echo "Website is available at ${WEBSITE_URL}"
+          echo "## Appointment Booking deployment" >> "$GITHUB_STEP_SUMMARY"
+          echo "Website: ${WEBSITE_URL}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Environment: ${ENVIRONMENT}" >> "$GITHUB_STEP_SUMMARY"

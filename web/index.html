@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f8ff" />
+    <title>Book a time | Slotly</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Slotly home"><span class="brand-mark">S</span> slotly</a>
+      <div class="topbar-right"><span class="secure-dot"></span><span>Easy online appointments</span></div>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro">
+        <p class="eyebrow">APPOINTMENTS MADE SIMPLE</p>
+        <h1>Find a time that works for you.</h1>
+        <p class="intro-copy">Choose an available appointment and we’ll save it for you.</p>
+      </section>
+
+      <section class="booking-card" aria-labelledby="booking-heading">
+        <div class="booking-main">
+          <div class="section-heading">
+            <div class="step-number">1</div>
+            <div><h2 id="booking-heading">Choose a date</h2><p>Select a day to see available times.</p></div>
+          </div>
+          <label class="field-label" for="booking-date">Appointment date</label>
+          <input id="booking-date" class="date-input" type="date" />
+
+          <div class="section-heading time-heading">
+            <div class="step-number">2</div>
+            <div><h2>Choose a time</h2><p>Times shown in Japan Standard Time.</p></div>
+          </div>
+          <div id="slots" class="slot-grid" aria-live="polite"></div>
+          <p id="slot-message" class="helper-message">Loading available times…</p>
+        </div>
+
+        <aside class="booking-aside">
+          <div class="aside-icon" aria-hidden="true">✓</div>
+          <h2>Your appointment</h2>
+          <p class="aside-copy">Your selected time will appear here.</p>
+          <div id="selection-summary" class="selection-summary empty-summary">
+            <span class="summary-label">SELECTED TIME</span>
+            <strong id="summary-value">No time selected</strong>
+          </div>
+          <form id="booking-form" class="booking-form" hidden>
+            <label class="field-label" for="customer-name">Your name</label>
+            <input id="customer-name" name="name" autocomplete="name" maxlength="80" placeholder="e.g. Krishna" required />
+            <label class="field-label" for="customer-email">Email address</label>
+            <input id="customer-email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required />
+            <button id="confirm-button" class="primary-button" type="submit">Confirm booking <span aria-hidden="true">→</span></button>
+          </form>
+          <div id="confirmation" class="confirmation" role="status" hidden></div>
+          <p class="privacy-note">Demo project. Please use sample contact details.</p>
+        </aside>
+      </section>
+
+      <footer class="page-footer"><span id="mode-label"></span><span>Built with AWS, Terraform &amp; GitHub Actions</span></footer>
+    </main>
+  </body>
+</html>

@@ -49,7 +49,7 @@ flowchart LR
     Publish --> Live["Updated booking app"]
 ```
 
-The workflow checks Terraform formatting and validity on pull requests. After a change is merged into `main`, GitHub Actions assumes an AWS role using OIDC, displays the Terraform plan in the Actions log, applies it, uploads the website, and refreshes the CloudFront cache. The run summary shows the deployed website URL.
+The workflow checks Terraform formatting and validity on pull requests. After a change is merged into `main`, GitHub Actions deploys only when the repository variable `DEPLOY_TO_AWS` is set to `true`. It then assumes an AWS role using OIDC, displays the Terraform plan in the Actions log, applies it, uploads the website, and refreshes the CloudFront cache. The run summary shows the deployed website URL.
 
 ## Technologies
 
@@ -130,6 +130,7 @@ Add these repository variables (optional defaults are shown):
 
 - `AWS_REGION`: `ap-northeast-1`
 - `ENVIRONMENT`: `dev`
+- `DEPLOY_TO_AWS`: `true` only after AWS OIDC and the Terraform state bucket are configured; otherwise omit it.
 
 Start with the trust policy example in [`docs/github-oidc-trust-policy.json`](docs/github-oidc-trust-policy.json), replacing `ACCOUNT_ID`, `OWNER`, and `REPO`. Configure the IAM role to allow only this repository's `main` branch. Give that role only the AWS permissions needed to manage this project's resources and state. The workflow deploys after changes are merged into `main`.
 

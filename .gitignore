@@ -1,0 +1,13 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+__pycache__/
+*.py[cod]
+.DS_Store
+.env
+web/config.local.js
+infra/booking_lambda.zip
+screenshots/*.tmp
