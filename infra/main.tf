@@ -32,11 +32,11 @@ resource "aws_iam_role" "booking_lambda" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect    = "Allow"
+      Effect = "Allow"
       Principal = {
         Service = "lambda.amazonaws.com"
       }
-      Action    = "sts:AssumeRole"
+      Action = "sts:AssumeRole"
     }]
   })
 }
@@ -197,13 +197,13 @@ resource "aws_s3_bucket_policy" "website_read_from_cloudfront" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Sid       = "AllowCloudFrontReadOnly"
-      Effect    = "Allow"
+      Sid    = "AllowCloudFrontReadOnly"
+      Effect = "Allow"
       Principal = {
         Service = "cloudfront.amazonaws.com"
       }
-      Action    = "s3:GetObject"
-      Resource  = "${aws_s3_bucket.website.arn}/*"
+      Action   = "s3:GetObject"
+      Resource = "${aws_s3_bucket.website.arn}/*"
       Condition = {
         StringEquals = {
           "AWS:SourceArn" = aws_cloudfront_distribution.website.arn
