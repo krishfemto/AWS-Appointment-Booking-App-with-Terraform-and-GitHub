@@ -1,7 +1,7 @@
 data "aws_caller_identity" "current" {}
 
 locals {
-  name          = "${var.project_name}-${var.environment}"
+  name           = "${var.project_name}-${var.environment}"
   website_bucket = "${local.name}-${data.aws_caller_identity.current.account_id}-${var.aws_region}"
 }
 
