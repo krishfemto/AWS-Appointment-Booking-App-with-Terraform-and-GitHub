@@ -65,11 +65,13 @@ The workflow has two parts: **CI checks the Terraform code**, and **CD deploys t
 3. **CD** runs only on a push to `main` when the repository variable `DEPLOY_TO_AWS` is set to `true`.
 4. Once AWS is configured, GitHub Actions uses OIDC to get temporary AWS access, runs Terraform plan and apply, uploads the website to S3, and refreshes CloudFront.
 
-**Current status:** CI checks passed. The AWS deployment has not run yet; it is waiting for AWS account and repository setup.
+**Deployment status:** Terraform checks and AWS deployment passed in [GitHub Actions run #4](https://github.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/actions/runs/48217821932).
+
+[Open the live booking app](https://d1vaf2916iwo8y.cloudfront.net)
 
 ## Screenshots
 
-Screenshots of the actual app will be added after the booking flow is captured. The live AWS screenshots will be taken after AWS deployment. No mockup is presented as a real app screenshot.
+Screenshots of the actual app will be added after the booking flow is captured. 
 
 Planned screenshots:
 
