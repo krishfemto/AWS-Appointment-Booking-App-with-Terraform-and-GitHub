@@ -1,5 +1,7 @@
 # AWS Appointment Booking App with Terraform and GitHub Actions
 
+**Languages:** [English](README.md) | [日本語](README.jp.md)
+
 ## What is this?
 
 This is a small appointment booking website. A customer chooses a date and an available time, enters sample contact details, and confirms the appointment. The time changes from **Available** to **Booked**.
@@ -10,7 +12,7 @@ A local demo is also available without an AWS account.
 
 ## How it works
 
-![AWS booking architecture and GitHub Actions CI/CD workflow](images/Architecture.jpeg)
+[![AWS booking architecture and GitHub Actions CI/CD workflow](images/Architecture.jpeg)](images/Architecture.jpeg)
 
 1. The customer opens the booking page and chooses a date.
 2. The page asks the API for the times on that date.
@@ -62,12 +64,14 @@ The workflow has two parts: **CI checks the Terraform code**, and **CD deploys t
 
 ## Screenshots
 
+Click an image to open it at full size.
+
 | | |
 | --- | --- |
-| **1. Available times**<br>![Available times](images/1%20Available%20times.png) | **2. Booking confirmed**<br>![Booking confirmed](images/2%20Booking%20confirmed.png) |
-| **3. API Gateway**<br>![API Gateway](images/3%20API%20Gateway.png) | **4. Lambda**<br>![Lambda](images/4%20Lambda.png) |
-| **5. DynamoDB**<br>![DynamoDB](images/5%20DynamoDB.png) | **6. CloudFront**<br>![CloudFront](images/6%20CloudFront.png) |
-| **7. GitHub Actions**<br>![GitHub Actions](images/7%20GitHub%20Actions.png) | **8. Terraform**<br>![Terraform](images/8%20Terraform.png) |
+| **1. Available times**<br>[![Available times](images/1%20Available%20times.png)](images/1%20Available%20times.png) | **2. Booking confirmed**<br>[![Booking confirmed](images/2%20Booking%20confirmed.png)](images/2%20Booking%20confirmed.png) |
+| **3. API Gateway**<br>[![API Gateway](images/3%20API%20Gateway.png)](images/3%20API%20Gateway.png) | **4. Lambda**<br>[![Lambda](images/4%20Lambda.png)](images/4%20Lambda.png) |
+| **5. DynamoDB**<br>[![DynamoDB](images/5%20DynamoDB.png)](images/5%20DynamoDB.png) | **6. CloudFront**<br>[![CloudFront](images/6%20CloudFront.png)](images/6%20CloudFront.png) |
+| **7. GitHub Actions**<br>[![GitHub Actions](images/7%20GitHub%20Actions.png)](images/7%20GitHub%20Actions.png) | **8. Terraform**<br>[![Terraform](images/8%20Terraform.png)](images/8%20Terraform.png) |
 
 ## A few notes on how it's built
 
