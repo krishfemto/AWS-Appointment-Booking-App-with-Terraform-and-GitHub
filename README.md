@@ -4,20 +4,13 @@
 
 This is a small appointment booking website. A customer chooses a date and an available time, enters sample contact details, and confirms the appointment. The time changes from **Available** to **Booked**.
 
-The project is designed to run on AWS. A local demo is also included so the booking flow can be seen before AWS is configured.
+[Open the live booking app](https://d1vaf2916iwo8y.cloudfront.net) · Use sample contact details.
+
+A local demo is also available without an AWS account.
 
 ## How it works
 
-```mermaid
-flowchart TD
-    Customer[Customer] --> Website[Booking page on CloudFront and S3]
-    Website --> API[API Gateway]
-    API --> Lambda[Python Lambda]
-    Lambda --> Table[DynamoDB bookings table]
-    Table --> Lambda
-    Lambda --> API
-    API --> Website
-```
+![AWS booking architecture and GitHub Actions CI/CD workflow](images/Architecture.jpeg)
 
 1. The customer opens the booking page and chooses a date.
 2. The page asks the API for the times on that date.
@@ -54,7 +47,7 @@ If the selected time was just booked by another request, the API returns `409 Co
 - AWS Lambda with Python
 - Amazon DynamoDB
 - IAM permissions limited to the app's needs
-- GitHub Actions and GitHub OIDC for the optional AWS deployment
+- GitHub Actions for CI/CD and OIDC for temporary AWS credentials
 
 ## CI/CD Workflow with GitHub Actions
 
@@ -62,23 +55,19 @@ The workflow has two parts: **CI checks the Terraform code**, and **CD deploys t
 
 1. A pull request or code push to `main` starts GitHub Actions.
 2. **CI** checks Terraform formatting and validates the `infra` and `bootstrap` configurations. These checks have passed in this repository.
-3. **CD** runs only on a push to `main` when the repository variable `DEPLOY_TO_AWS` is set to `true`.
+3. **CD** runs on `main` after a push or a manual workflow run when `DEPLOY_TO_AWS` is set to `true`.
 4. Once AWS is configured, GitHub Actions uses OIDC to get temporary AWS access, runs Terraform plan and apply, uploads the website to S3, and refreshes CloudFront.
 
 **Deployment status:** Terraform checks and AWS deployment passed in [GitHub Actions run #4](https://github.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/actions/runs/48217821932).
 
-[Open the live booking app](https://d1vaf2916iwo8y.cloudfront.net)
-
 ## Screenshots
 
-Screenshots of the actual app will be added after the booking flow is captured. 
-
-Planned screenshots:
-
-1. Available appointment times
-2. Booking confirmation with the time marked **Booked**
-3. The booking still visible after refreshing the live page
-4. GitHub Actions showing Terraform checks and, after setup, the AWS deployment
+| | |
+| --- | --- |
+| **1. Available times**<br>![Available times](images/1%20Available%20times.png) | **2. Booking confirmed**<br>![Booking confirmed](images/2%20Booking%20confirmed.png) |
+| **3. API Gateway**<br>![API Gateway](images/3%20API%20Gateway.png) | **4. Lambda**<br>![Lambda](images/4%20Lambda.png) |
+| **5. DynamoDB**<br>![DynamoDB](images/5%20DynamoDB.png) | **6. CloudFront**<br>![CloudFront](images/6%20CloudFront.png) |
+| **7. GitHub Actions**<br>![GitHub Actions](images/7%20GitHub%20Actions.png) | **8. Terraform**<br>![Terraform](images/8%20Terraform.png) |
 
 ## A few notes on how it's built
 
