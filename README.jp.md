@@ -10,7 +10,7 @@
 
 ## 仕組み
 
-[![AWS の構成と GitHub Actions の CI/CD](images/Architecture.jpeg)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/Architecture.jpeg)
+[![AWS の構成と GitHub Actions の CI/CD](images/Architecture.jpeg)](images/Architecture.jpeg)
 
 1. CloudFront が非公開の S3 バケットから予約ページを配信します。
 2. 日付を選ぶと、API Gateway 経由で Python の Lambda 関数が DynamoDB の予約状況を取得します。
@@ -25,14 +25,14 @@
 
 ## スクリーンショット
 
-画像をクリックすると、元のサイズで表示できます。
+画像をクリックすると、GitHub のファイルページが開きます。
 
 | | |
 | --- | --- |
-| **1. 予約可能な時間**<br>[![Available times](images/1%20Available%20times.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/1%20Available%20times.png) | **2. 予約完了**<br>[![Booking confirmed](images/2%20Booking%20confirmed.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/2%20Booking%20confirmed.png) |
-| **3. API Gateway**<br>[![API Gateway](images/3%20API%20Gateway.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/3%20API%20Gateway.png) | **4. Lambda**<br>[![Lambda](images/4%20Lambda.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/4%20Lambda.png) |
-| **5. DynamoDB**<br>[![DynamoDB](images/5%20DynamoDB.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/5%20DynamoDB.png) | **6. CloudFront**<br>[![CloudFront](images/6%20CloudFront.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/6%20CloudFront.png) |
-| **7. GitHub Actions**<br>[![GitHub Actions](images/7%20GitHub%20Actions.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/7%20GitHub%20Actions.png) | **8. Terraform**<br>[![Terraform](images/8%20Terraform.png)](https://raw.githubusercontent.com/krishfemto/AWS-Appointment-Booking-App-with-Terraform-and-GitHub/main/images/8%20Terraform.png) |
+| **1. 予約可能な時間**<br>[![Available times](images/1%20Available%20times.png)](images/1%20Available%20times.png) | **2. 予約完了**<br>[![Booking confirmed](images/2%20Booking%20confirmed.png)](images/2%20Booking%20confirmed.png) |
+| **3. API Gateway**<br>[![API Gateway](images/3%20API%20Gateway.png)](images/3%20API%20Gateway.png) | **4. Lambda**<br>[![Lambda](images/4%20Lambda.png)](images/4%20Lambda.png) |
+| **5. DynamoDB**<br>[![DynamoDB](images/5%20DynamoDB.png)](images/5%20DynamoDB.png) | **6. CloudFront**<br>[![CloudFront](images/6%20CloudFront.png)](images/6%20CloudFront.png) |
+| **7. GitHub Actions**<br>[![GitHub Actions](images/7%20GitHub%20Actions.png)](images/7%20GitHub%20Actions.png) | **8. Terraform**<br>[![Terraform](images/8%20Terraform.png)](images/8%20Terraform.png) |
 
 ## ローカルで実行する
 
