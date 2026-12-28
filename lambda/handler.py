@@ -68,8 +68,12 @@ def create_booking(event):
 
     booking_date = data.get("date", "")
     booking_time = data.get("time", "")
-    name = str(data.get("name", "")).strip()
-    email = str(data.get("email", "")).strip().lower()
+    raw_name = data.get("name")
+    raw_email = data.get("email")
+    if not isinstance(raw_name, str) or not isinstance(raw_email, str):
+        return response(400, {"message": "Name and email must be strings."})
+    name = raw_name.strip()
+    email = raw_email.strip().lower()
     if not valid_date(booking_date):
         return response(400, {"message": "Choose a valid date from today onward."})
     if booking_time not in AVAILABLE_TIMES:
